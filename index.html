@@ -1,0 +1,88 @@
+---
+layout: default
+home: true
+lang: en
+---
+<div class="home-shell">
+  <section class="hero-strip" aria-label="Value proposition">
+    <div class="hero-copy">
+      <h1>Deploy Kubernetes on your chosen platform.</h1>
+      <p>Build and maintain Kubernetes clusters fast with IaC (OpenTofu/Terraform), built-in security, and no infrastructure vendor lock-in.</p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn-primary" href="{{ '/portability.html' | relative_url }}">Vision</a>
+      <a class="btn-secondary" href="{{ '/workloads.html' | relative_url }}">Tested Workloads</a>
+    </div>
+  </section>
+
+  <section class="map" aria-label="Project overview">
+    <div class="zone-label zone-left" aria-hidden="true">Foundation &amp; Portability</div>
+    <div class="zone-label zone-right" aria-hidden="true">Guardrails &amp; Operations</div>
+
+    <div class="core">
+      <div class="logo-mark" aria-label="KF">
+        <svg width="76" height="52" viewBox="0 0 88 58" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KF">
+          <rect x="1.5" y="1.5" width="85" height="55" rx="12" stroke="currentColor" stroke-width="2"/>
+          <path d="M18 15V43M33 15L20 29L34 43" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M46 43V15H68M46 29H62" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2>k8sfoundry</h2>
+      <p>Declarative Kubernetes across on-prem and cloud.</p>
+    </div>
+
+    <a class="n a" href="{{ '/architecture.html' | relative_url }}">
+      <strong>Architecture <span class="arrow">→</span></strong>
+      <span>Modular design built on components and facets.</span>
+    </a>
+
+    <a class="n b" href="{{ '/platforms.html' | relative_url }}">
+      <strong>Platforms <span class="arrow">→</span></strong>
+      <span>Proxmox VE · Incus · OpenStack · GCP · Azure</span>
+    </a>
+
+    <a class="n c" href="{{ '/portability.html' | relative_url }}">
+      <strong>Portability <span class="arrow">→</span></strong>
+      <span>Single module across providers—making platform moves straightforward.</span>
+    </a>
+
+    <a class="n d" href="{{ '/security.html' | relative_url }}">
+      <strong>Security <span class="arrow">→</span></strong>
+      <span>Built-in guardrails for network, OS, and identity.</span>
+    </a>
+
+    <a class="n e" href="{{ '/resilience.html' | relative_url }}">
+      <strong>Resilience <span class="arrow">→</span></strong>
+      <span>From 3-hypervisor HA on-prem to multi-region cloud.</span>
+    </a>
+
+    <a class="n f" href="{{ '/status.html' | relative_url }}">
+      <strong>Status &amp; Roadmap <span class="arrow">→</span></strong>
+      <span>Where the project stands today and what comes next.</span>
+    </a>
+  </section>
+
+  <section class="use-cases" aria-labelledby="sound-familiar">
+    <div class="section-head">
+      <h2 id="sound-familiar">Built for real operational constraints</h2>
+      <span class="section-note">Data residency · Exit readiness · Multi-cluster isolation</span>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <span class="card-index">01</span>
+        <h3>No public cloud</h3>
+        <p>Regulation or policy keeps workloads on your own hardware or private cloud.</p>
+      </div>
+      <div class="card">
+        <span class="card-index">02</span>
+        <h3>Rapid exit strategy</h3>
+        <p>Move quickly from on-premise to cloud, back again, or onto a replacement platform.</p>
+      </div>
+      <div class="card">
+        <span class="card-index">03</span>
+        <h3>Many clusters, many tenants</h3>
+        <p>Separated Kubernetes clusters by team, environment, security boundary or workload profile.</p>
+      </div>
+    </div>
+  </section>
+</div>

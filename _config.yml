@@ -1,0 +1,6 @@
+title: k8sfoundry
+description: Deploy Kubernetes on your chosen platform. Build and maintain Kubernetes clusters fast with IaC (OpenTofu/Terraform), built-in security, and no infrastructure vendor lock-in.
+url: "https://k8sfoundry.eu"
+exclude:
+  - README.md
+markdown: kramdown

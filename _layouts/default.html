@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="{{ page.lang | default: 'en' }}" data-theme="dark-slate" data-effect="combo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}k8sfoundry</title>
+  <meta name="description" content="Deploy Kubernetes on your chosen platform. Build and maintain Kubernetes clusters fast with IaC (OpenTofu/Terraform), built-in security, and no infrastructure vendor lock-in.">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+  <div class="design-picker-wrap" aria-label="Temporary Atlas theme and effect selectors">
+    <select id="theme-picker" title="Color / Tema (temporal)">
+      <option value="light-pure">Tema: Blanco (Atlas Claro)</option>
+      <option value="light-blue">Tema: Azul Claro (Sky)</option>
+      <option value="mid-stone">Tema: Medio (Papel Mineral)</option>
+      <option value="mid-slate">Tema: Medio (Pizarra Suave)</option>
+      <option value="dark-slate">Tema: Negro (Grafito Mate)</option>
+      <option value="dark-abyss">Tema: Negro (Abismo / Cían)</option>
+      <option value="dark-terminal">Tema: Negro (Carbón / Ámbar)</option>
+    </select>
+    <select id="effect-picker" title="Efecto / Animación (temporal)">
+      <option value="none">Efecto: Puro</option>
+      <option value="hover">Efecto: Foco (Hover)</option>
+      <option value="zones">Efecto: Zonas</option>
+      <option value="pulse">Efecto: Radar / Pulso KF</option>
+      <option value="flow">Efecto: Flujo en líneas</option>
+      <option value="combo">Efecto: Combo (Zonas + Foco + Pulso + Flujo)</option>
+    </select>
+  </div>
+
+  <header class="site-header{% if page.home %} home{% endif %}">
+    <div class="brand-line">
+      <a class="brand" href="{{ '/' | relative_url }}">k8sfoundry.eu</a>
+      <span class="status-pill">Alpha</span>
+    </div>
+    <nav class="subnav" aria-label="Navigation">
+      {% unless page.home %}
+      <a href="{{ '/' | relative_url }}">← Overview</a>
+      {% endunless %}
+      <a href="{{ '/architecture.html' | relative_url }}">Architecture</a>
+      <a href="{{ '/platforms.html' | relative_url }}">Platforms</a>
+      <a href="{{ '/security.html' | relative_url }}">Security</a>
+    </nav>
+  </header>
+
+  <main{% if page.home %} class="home"{% else %} class="doc"{% endif %}>
+    {{ content }}
+  </main>
+
+  <footer class="site-footer{% if page.home %} home{% endif %}">
+    <p class="credit">k8sfoundry · OpenTofu/Terraform Kubernetes automation</p>
+    <nav class="legal" aria-label="Legal">
+      <a href="{{ '/impressum.html' | relative_url }}">Impressum</a>
+      <a href="{{ '/datenschutz.html' | relative_url }}">Datenschutz</a>
+    </nav>
+  </footer>
+
+  <script>
+    (function() {
+      var root = document.documentElement;
+      var tPicker = document.getElementById('theme-picker');
+      var ePicker = document.getElementById('effect-picker');
+      var themes = ['light-pure','light-blue','mid-stone','mid-slate','dark-slate','dark-abyss','dark-terminal'];
+      var effects = ['none','hover','zones','pulse','flow','combo'];
+      try {
+        var savedT = localStorage.getItem('kf-atlas-theme');
+        var savedE = localStorage.getItem('kf-atlas-effect');
+        if (savedT && themes.indexOf(savedT) !== -1) {
+          root.setAttribute('data-theme', savedT);
+          tPicker.value = savedT;
+        }
+        if (savedE && effects.indexOf(savedE) !== -1) {
+          root.setAttribute('data-effect', savedE);
+          ePicker.value = savedE;
+        }
+      } catch (e) {}
+      tPicker.addEventListener('change', function() {
+        var v = tPicker.value;
+        root.setAttribute('data-theme', v);
+        try { localStorage.setItem('kf-atlas-theme', v); } catch (e) {}
+      });
+      ePicker.addEventListener('change', function() {
+        var v = ePicker.value;
+        root.setAttribute('data-effect', v);
+        try { localStorage.setItem('kf-atlas-effect', v); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
